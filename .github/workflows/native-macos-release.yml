@@ -18,7 +18,10 @@ concurrency:
 jobs:
   macos:
     name: Verify and collect native macOS packages
-    if: github.actor == github.repository_owner
+    if: github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+    environment:
+      name: mac-release-identity
+      deployment: false
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
@@ -51,14 +54,19 @@ jobs:
         env:
           SOURCE_COMMIT: ${{ inputs.source_commit }}
           GH_TOKEN: ${{ secrets.NATIVE_RELEASE_SOURCE_TOKEN }}
+          OPENCODEX_MAC_IDENTITY_P12: ${{ secrets.OPENCODEX_MAC_IDENTITY_P12 }}
+          OPENCODEX_MAC_IDENTITY_SHA1: ${{ vars.OPENCODEX_MAC_IDENTITY_SHA1 }}
         run: |
+          # Pass the signing credential only to the native build driver.
+          signingIdentity="$OPENCODEX_MAC_IDENTITY_P12"
+          unset OPENCODEX_MAC_IDENTITY_P12
           releaseVersion=$(node -p 'require("./package.json").version')
           releaseDraftTag="packages-v${releaseVersion}-${SOURCE_COMMIT:0:12}"
           releaseBuildLog="$RUNNER_TEMP/macos-native-build.log"
           releaseReportDir="$RUNNER_TEMP/macos-native-validation"
           releaseBuildExit=0
           # Keep private source/compiler/test output in the private collection.
-          node scripts/native-release-workaround.mjs build "$releaseReportDir" > "$releaseBuildLog" 2>&1 || releaseBuildExit=$?
+          OPENCODEX_MAC_IDENTITY_P12="$signingIdentity" node scripts/native-release-workaround.mjs build "$releaseReportDir" > "$releaseBuildLog" 2>&1 || releaseBuildExit=$?
           gh release upload "$releaseDraftTag" --repo Foptciy/opencodex-desktop "$releaseBuildLog" --clobber
           if [[ -d "$releaseReportDir" ]]; then
             releaseValidationArchive="$RUNNER_TEMP/macos-native-validation.tar.gz"
