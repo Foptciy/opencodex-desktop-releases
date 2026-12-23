@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10141d">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'; frame-src 'none'">
+  <title>OpenCodex Alerts</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="setup.js"></script>
+</head>
+<body>
+  <main>
+    <header><img src="icon.png" width="46" height="46" alt=""><span>OpenCodex</span><span class="badge">Alerts</span></header>
+    <section id="open" hidden>
+      <h1>Your conversation is ready.</h1>
+      <p>Open the paired computer’s thread or Workplace channel in OpenCodex.</p>
+      <a class="button" id="jump">Open in OpenCodex</a>
+      <button class="secondary" id="settings">Alert settings</button>
+    </section>
+    <section id="install">
+      <h1>Stay in the loop.</h1>
+      <p>See questions, progress updates and results from your computers while OpenCodex is closed.</p>
+      <ol>
+        <li><strong>Add this page to your Home Screen</strong><p>On iPhone, open this page in Safari. Tap Share, then Add to Home Screen. Leave Open as Web App on. On Android, use Install app in your browser menu.</p></li>
+        <li><strong>Copy the setup key</strong><p>In the OpenCodex phone app, tap the bell and choose Copy setup key under Background alerts.</p></li>
+        <li><strong>Open the new Alerts icon</strong><p>Paste the key there and allow notifications. Keep the icon installed to receive alerts.</p></li>
+      </ol>
+    </section>
+    <section id="connect" hidden>
+      <h1>Connect alerts.</h1>
+      <p>Copy the public setup key from the bell in OpenCodex. Paste it here to enable notifications for this phone.</p>
+      <label for="key">Public setup key</label>
+      <input type="text" id="key" placeholder="ocpush1.…" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button id="allow" disabled>Allow alerts</button>
+      <p class="foot">Keep your computer pairing code and Grok credential private. This page only accepts a public alert key.</p>
+    </section>
+    <section id="ready" hidden>
+      <h1>One last step.</h1>
+      <p>Tap Copy subscription, then return to OpenCodex. Open the bell and choose Paste subscription. Send a test from each connected computer.</p>
+      <button id="copy">Copy subscription</button>
+      <button class="secondary" id="stop">Unsubscribe this phone</button>
+      <p class="foot">The subscription stays on this device until you share it with your paired computers. Keep it private.</p>
+    </section>
+    <p role="status" id="status" aria-live="polite"></p>
+    <footer>Delivery requires an awake computer with OpenCodex running and sharing enabled.</footer>
+  </main>
+</body>
+</html>
