@@ -7,6 +7,13 @@ on:
         description: Exact frozen source SHA on private main
         required: true
         type: string
+      runner_image:
+        description: Standard macOS ARM64 runner image
+        type: choice
+        default: macos-latest
+        options:
+          - macos-latest
+          - macos-15
 
 permissions:
   contents: read
@@ -22,7 +29,7 @@ jobs:
     environment:
       name: mac-release-identity
       deployment: false
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner_image == 'macos-15' && 'macos-15' || 'macos-latest' }}
     timeout-minutes: 45
     steps:
       - name: Validate the frozen source request
